@@ -1,0 +1,4 @@
+policy_flag_id,policy_flag
+1,Consistent
+2,High risk approved
+3,Low risk rejected

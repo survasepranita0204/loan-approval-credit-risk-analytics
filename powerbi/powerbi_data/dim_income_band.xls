@@ -1,0 +1,5 @@
+income_band_id,income_band,sort_order
+1,Low (<40K),1
+2,Lower-Mid (40-80K),2
+3,Upper-Mid (80-120K),3
+4,High (120K+),4

@@ -1,0 +1,5 @@
+credit_band_id,credit_band,sort_order
+1,Poor (<600),1
+2,Fair (600-699),2
+3,Good (700-749),3
+4,Excellent (750+),4

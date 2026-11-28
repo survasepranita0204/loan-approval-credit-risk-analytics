@@ -1,0 +1,16 @@
+{
+  "name": "LoanApproval",
+  "dataColors": [
+    "#1F3A5F",
+    "#2E86AB",
+    "#2ECC71",
+    "#E74C3C",
+    "#F39C12",
+    "#8E44AD",
+    "#1ABC9C",
+    "#D35400"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A44",
+  "tableAccent": "#2E86AB"
+}
