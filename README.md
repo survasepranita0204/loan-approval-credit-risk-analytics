@@ -1,8 +1,8 @@
-# Loan Approval \& Credit Risk Analytics
+# Loan Approval & Credit Risk Analytics
 
 End-to-end analysis of 30,000 loan applications. The project looks at what drives approval decisions, how credit risk is distributed, and where decisions go against the risk tier. It is built in four stages: **Excel → Python → MySQL → Power BI**.
 
-!\[Dashboard overview](images/overview.png)
+![Dashboard overview](images/overview.png)
 
 ## Contents
 
@@ -49,7 +49,7 @@ End-to-end analysis of 30,000 loan applications. The project looks at what drive
 |1. Excel|Excel (Tables, COUNTIFS, PivotTables)|Data-quality checks, KPI summary, 3 PivotTables (including one by region) and a chart.|
 |2. Python|pandas, numpy, matplotlib, seaborn|Data checks, 8 engineered columns validated against the clean file, approval rates by group, outliers (IQR rule), correlation, policy flags and a gender check.|
 |3. SQL|MySQL 8.0|Star schema (1 fact table and 9 dimensions) with primary and foreign keys, joins, CTEs, window functions, a view, and 10 CSV exports for Power BI.|
-|4. Power BI|Power BI Desktop, DAX|Star-schema model, DAX measures and a 4-page report.|
+|4. Power BI|Power BI Desktop, DAX|Star-schema model, 18 DAX measures, a 4-page report and a drill-through page.|
 
 No machine-learning model was built; this is a descriptive analysis.
 
@@ -57,33 +57,33 @@ No machine-learning model was built; this is a descriptive analysis.
 
 |File|Description|
 |-|-|
-|`data/raw\\\_loan\\\_approval.csv`|30,000 rows × 36 columns.|
-|`data/clean\\\_loan\\\_approval.csv`|30,000 rows × 44 columns. 8 engineered columns: `is\\\_approved`, `credit\\\_band`, `dti\\\_band`, `income\\\_band`, `age\\\_group`, `loan\\\_to\\\_income`, `approved\\\_ratio`, `policy\\\_flag`.|
-|`data/data\\\_dictionary.csv`|Column definitions.|
-|`data/loan\\\_analysis\\\_ready.csv`|Created by the Python notebook. Input for the MySQL notebook.|
+|`data/raw_loan_approval.csv`|30,000 rows × 36 columns.|
+|`data/clean_loan_approval.csv`|30,000 rows × 44 columns. 8 engineered columns: `is_approved`, `credit_band`, `dti_band`, `income_band`, `age_group`, `loan_to_income`, `approved_ratio`, `policy_flag`.|
+|`data/data_dictionary.csv`|Column definitions.|
+|`data/loan_analysis_ready.csv`|Created by the Python notebook. Input for the MySQL notebook.|
 
 Notes on the data:
 
-* `Debt\\\_To\\\_Income\\\_Ratio` and `Interest\\\_Rate` are already in percent points (for example 10.6 means 10.6%).
-* Rejected applications have `Approved\\\_Amount = 0`, so an average approved amount must be taken over approved rows only.
-* `approved\\\_ratio` is blank for rejected applications.
+* `Debt_To_Income_Ratio` and `Interest_Rate` are already in percent points (for example 10.6 means 10.6%).
+* Rejected applications have `Approved_Amount = 0`, so an average approved amount must be taken over approved rows only.
+* `approved_ratio` is blank for rejected applications.
 
 ## Python charts
 
 The Python notebook saves 7 charts to `python/charts/`. Two examples:
 
-!\[Approval rate by default risk](python/charts/01\_risk.png)
-!\[Approval rate by credit band](python/charts/03\_credit\_band.png)
+![Approval rate by default risk](python/charts/01_risk.png)
+![Approval rate by credit band](python/charts/03_credit_band.png)
 
 ## Data model
 
-Star schema: `fact\\\_loan` (one row per application) is joined many-to-one to 9 dimension tables: region, loan purpose, employment, education, credit band, age group, income band, default risk and policy flag. Low-cardinality attributes such as gender, collateral and channel stay in the fact table as plain columns. All relationships are single direction.
+Star schema: `fact_loan` (one row per application) is joined many-to-one to 9 dimension tables: region, loan purpose, employment, education, credit band, age group, income band, default risk and policy flag. Low-cardinality attributes such as gender, collateral and channel stay in the fact table as plain columns. All relationships are single direction.
 
-!\[MySQL ER diagram](images/er\_diagram.png)
+![MySQL ER diagram](images/er_diagram.png)
 
 ## SQL
 
-`sql/01\\\_star\\\_schema.sql` builds the star schema and the view `vw\\\_loan\\\_full`. `sql/02\\\_analysis\\\_queries.sql` holds 14 numbered queries that cover:
+`sql/01_star_schema.sql` builds the star schema and the view `vw_loan_full`. `sql/02_analysis_queries.sql` holds 16 numbered queries that cover:
 
 * `WHERE`, `GROUP BY`, `HAVING` and `CASE`
 * joins from the fact table to the dimensions
@@ -97,11 +97,12 @@ Star schema: `fact\\\_loan` (one row per application) is joined many-to-one to 9
 |**Overview**|KPI cards; approved vs rejected; approval rate by credit band, employment, loan purpose and region.|
 |**Credit Risk**|Risk tier mix; risk mix by credit band; interest rate by tier; High-risk share by late payments and by previous loan; risk profile table.|
 |**Approval Drivers**|Approval rate by default risk, DTI band, income band and age group; credit score vs risk score scatter.|
-|**Policy \& Insights**|Policy exceptions by flag, region and employment; table of the largest High-risk approvals; key findings.|
+|**Policy & Insights**|Policy exceptions by flag, region and employment; table of the largest High-risk approvals; key findings.|
+|**Application Details** (hidden)|Drill-through page with applicant-level records. Right-click a bar (for example the High risk bar) and choose *Drill through → Application Details*.|
 
-!\[Credit Risk page](images/credit\_risk.png)
-!\[Approval Drivers page](images/approval\_drivers.png)
-!\[Policy and Insights page](images/policy\_insights.png)
+![Credit Risk page](images/credit_risk.png)
+![Approval Drivers page](images/approval_drivers.png)
+![Policy and Insights page](images/policy_insights.png)
 
 ## Repository structure
 
@@ -109,41 +110,41 @@ Star schema: `fact\\\_loan` (one row per application) is joined many-to-one to 9
 loan-approval-credit-risk-analytics/
 ├── README.md
 ├── data/
-│   ├── raw\\\_loan\\\_approval.csv
-│   ├── clean\\\_loan\\\_approval.csv
-│   ├── data\\\_dictionary.csv
-│   └── loan\\\_analysis\\\_ready.csv      # created by the Python notebook
+│   ├── raw_loan_approval.csv
+│   ├── clean_loan_approval.csv
+│   ├── data_dictionary.csv
+│   └── loan_analysis_ready.csv      # created by the Python notebook
 ├── excel/
 │   └── LoanApproval.xlsx
 ├── python/
-│   ├── LoanApproval\\\_Python.ipynb
+│   ├── LoanApproval_Python.ipynb
 │   └── charts/                      # PNG charts saved by the notebook
 ├── sql/
-│   ├── LoanApproval\\\_MySQL.ipynb     # loads data, builds schema, exports CSVs
-│   ├── 01\\\_star\\\_schema.sql
-│   └── 02\\\_analysis\\\_queries.sql
+│   ├── LoanApproval_MySQL.ipynb     # loads data, builds schema, exports CSVs
+│   ├── 01_star_schema.sql
+│   └── 02_analysis_queries.sql
 ├── powerbi/
-│   ├── LoanApproval\\\_Dashboard.pbix
-│   ├── LoanApproval\\\_Theme.json
-│   └── powerbi\\\_data/                # 10 CSVs exported from MySQL
+│   ├── Loan Approval & Credit Risk Analytics.pbix
+│   ├── LoanApproval_Theme.json
+│   └── powerbi_data/                # 10 CSVs exported from MySQL
 └── images/
     ├── overview.png
-    ├── credit\\\_risk.png
-    ├── approval\\\_drivers.png
-    ├── policy\\\_insights.png
-    └── er\\\_diagram.png
+    ├── credit_risk.png
+    ├── approval_drivers.png
+    ├── policy_insights.png
+    └── er_diagram.png
 ```
 
 ## How to reproduce
 
-1. **Python.** Install the packages with `pip install pandas numpy matplotlib seaborn jupyter`. Open `python/LoanApproval\\\_Python.ipynb` from inside the `python/` folder and run all cells. It reads `../data/raw\\\_loan\\\_approval.csv` and `../data/clean\\\_loan\\\_approval.csv`, saves charts to `python/charts/` and writes `data/loan\\\_analysis\\\_ready.csv`.
-2. **MySQL.** Install MySQL 8.0 or later and the connector packages with `pip install sqlalchemy pymysql cryptography`, then open `sql/LoanApproval\\\_MySQL.ipynb` from inside the `sql/` folder. It asks for your MySQL password (the password is not stored), creates the `loan\\\_approval` database, loads `data/loan\\\_analysis\\\_ready.csv`, builds the star schema and exports 10 CSVs to `powerbi/powerbi\\\_data/`. The two `.sql` files contain the same schema and the analysis queries; run `01\\\_star\\\_schema.sql` only after the `loans\\\_raw` staging table exists.
-3. **Power BI.** Open `powerbi/LoanApproval\\\_Dashboard.pbix`. If the data sources are not found, change the file paths in *Transform data → Source* to the `powerbi/powerbi\\\_data/` folder on your machine, then click *Refresh*. Optional theme: *View → Themes → Browse for themes → `LoanApproval\\\_Theme.json`*.
+1. **Python.** Install the packages with `pip install pandas numpy matplotlib seaborn jupyter`. Open `python/LoanApproval_Python.ipynb` from inside the `python/` folder and run all cells. It reads `../data/raw_loan_approval.csv` and `../data/clean_loan_approval.csv`, saves charts to `python/charts/` and writes `data/loan_analysis_ready.csv`.
+2. **MySQL.** Install MySQL 8.0 or later and the connector packages with `pip install sqlalchemy pymysql cryptography`, then open `sql/LoanApproval_MySQL.ipynb` from inside the `sql/` folder. It asks for your MySQL password (the password is not stored), creates the `loan_approval` database, loads `data/loan_analysis_ready.csv`, builds the star schema and exports 10 CSVs to `powerbi/powerbi_data/`. The two `.sql` files contain the same schema and the analysis queries; run `01_star_schema.sql` only after the `loans_raw` staging table exists.
+3. **Power BI.** Open `powerbi/Loan Approval & Credit Risk Analytics.pbix`. If the data sources are not found, change the file paths in *Transform data → Source* to the `powerbi/powerbi_data/` folder on your machine, then click *Refresh*. Optional theme: *View → Themes → Browse for themes → `LoanApproval_Theme.json`*.
 
 ## Limitations
 
 * This is descriptive analysis; the patterns show association, not cause.
-* `Default\\\_Risk` is a label that comes with the dataset, not an output of this project.
+* `Default_Risk` is a label that comes with the dataset, not an output of this project.
 * Gender was checked for differences in approval rate, but this is not a full fairness audit.
 * The MySQL notebook and SQL scripts target MySQL 8.0+ (window functions and CTEs need 8.0).
 
@@ -152,5 +153,6 @@ loan-approval-credit-risk-analytics/
 * Add a classification model (for example logistic regression) to predict approval.
 * Publish the report to Power BI Service and add a short written summary of the findings.
 
-## 
+## Author
 
+[@survasepranita0204](https://github.com/survasepranita0204)
